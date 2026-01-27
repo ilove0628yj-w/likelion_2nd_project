@@ -295,3 +295,13 @@ class PostHashtag(models.Model):
     
     def __str__(self):
         return f'{self.post.title} - #{self.hashtag.name}'
+
+
+class Meeting(models.Model):
+    title = models.CharField(msx_length=200)
+    content = models.TextField()
+    # 다대다 관계 설정 (User 모델과 연결)
+    participants = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='participated_meetings', blank=True)
+
+    def __str__(self):
+        return self.title
